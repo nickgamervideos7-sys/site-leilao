@@ -1,0 +1,129 @@
+import { useState, useEffect } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+function getNextWednesday() {
+  const now = new Date();
+  const result = new Date(now);
+  result.setDate(now.getDate() + ((3 - now.getDay() + 7) % 7));
+  result.setHours(20,0,0,0);
+  if (result < now) result.setDate(result.getDate() + 7);
+  return result;
+}
+
+function Countdown() {
+  const [timeLeft, setTimeLeft] = useState(getNextWednesday() - new Date());
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTimeLeft(getNextWednesday() - new Date());
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const hours = Math.floor(timeLeft / 1000 / 60 / 60);
+  const minutes = Math.floor((timeLeft / 1000 / 60) % 60);
+  const seconds = Math.floor((timeLeft / 1000) % 60);
+
+  return (
+    <div className="text-xl font-semibold">
+      Próximo leilão em: {hours}h {minutes}m {seconds}s
+    </div>
+  );
+}
+
+export default function AutomotiveAuctionSite() {
+  const [bid, setBid] = useState(42500);
+
+  return (
+    <div className="p-8 grid gap-8">
+      <header className="text-center">
+        <h1 className="text-4xl font-bold">AutoLeilões</h1>
+        <p className="text-gray-500">Leilões toda quarta-feira</p>
+      </header>
+
+      <Countdown />
+
+      <section className="grid md:grid-cols-3 gap-6">
+        <Card>
+          <CardContent className="p-4">
+            <h2 className="font-bold text-lg">Toyota Corolla 2020</h2>
+            <p>Lance atual: R$ {bid.toLocaleString()}</p>
+            <Button
+              className="mt-3"
+              onClick={() => setBid(bid + 500)}
+            >
+              Dar lance +500
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-4">
+            <h2 className="font-bold text-lg">Honda Civic 2019</h2>
+            <p>Lance inicial: R$ 38.000</p>
+            <Button className="mt-3">Participar</Button>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-4">
+            <h2 className="font-bold text-lg">BMW 320i 2018</h2>
+            <p>Lance inicial: R$ 75.000</p>
+            <Button className="mt-3">Participar</Button>
+          </CardContent>
+        </Card>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-bold mb-4">Rifas de Carros</h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          <Card>
+            <CardContent className="p-4">
+              <h3 className="font-semibold">Jeep Compass 2022</h3>
+              <p>Rifa: R$ 20 por número</p>
+              <Button className="mt-2">Comprar número</Button>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent className="p-4">
+              <h3 className="font-semibold">Golf GTI</h3>
+              <p>Rifa: R$ 25 por número</p>
+              <Button className="mt-2">Comprar número</Button>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-bold mb-4">Carros Usados</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          <Card>
+            <CardContent className="p-4">
+              <h3>Fiat Toro 2019</h3>
+              <p>Preço: R$ 82.000</p>
+              <Button className="mt-2">Ver detalhes</Button>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent className="p-4">
+              <h3>VW Nivus 2021</h3>
+              <p>Preço: R$ 96.000</p>
+              <Button className="mt-2">Ver detalhes</Button>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent className="p-4">
+              <h3>Fiat Fastback 2023</h3>
+              <p>Preço: R$ 101.000</p>
+              <Button className="mt-2">Ver detalhes</Button>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+    </div>
+  );
+}
